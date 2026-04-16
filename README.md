@@ -10,7 +10,7 @@
 2. Camera detects their body pose in real time.
 3. Shopper taps on a garment from the on-screen catalog.
 4. The garment is overlaid onto their live reflection.
-5. (Optional) High-quality AI try-on photo can be captured and shared.
+5. (Optional) A high-quality AI try-on photo can be captured and shared.
 
 ## Hardware Components
 
@@ -68,7 +68,7 @@ Mobile AR Development
 
 Full-Stack Engineering
 
-...and are interested in building the future of online fashion, let's connect!
+...and are interested in building the future of AI/AR fashion, let's connect!
 
 How to reach me:
 

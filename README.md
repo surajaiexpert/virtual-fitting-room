@@ -70,6 +70,110 @@ Full-Stack Engineering
 
 ...and are interested in building the future of AI/AR fashion, let's connect!
 
+
+catvton-virtual-tryon-mvp/
+│
+├── backend/
+│   ├── app.py                    # Flask API server
+│   ├── requirements.txt          # Python dependencies
+│   │
+│   ├── utils/
+│   │   ├── __init__.py
+│   │   ├── preprocess.py         # Image loading & tensor conversion
+│   │   ├── postprocess.py        # Tensor → PIL image
+│   │   └── try_on.py             # CatVTON inference wrapper
+│   │
+│   ├── models/                   # Downloaded model weights (ignored by Git)
+│   │   └── .gitkeep
+│   │
+│   └── static/
+│       ├── uploads/              # Temporary uploaded images
+│       │   └── .gitkeep
+│       └── results/              # Generated try-on images
+│           └── .gitkeep
+│
+├── frontend/
+│   ├── index.html                # Main UI
+│   ├── style.css                 # Styling
+│   └── script.js                 # Client-side logic
+│
+├── scripts/
+│   └── download_model.py         # Helper script to download CatVTON weights
+│
+├── docs/
+│   └── images/                   # Screenshots for README
+│
+├── .gitignore
+├── LICENSE
+└── README.md
+
+## 🎯 Problem
+
+Online clothing returns cost retailers **$600B+ annually**. **40% of returns** stem from fit and sizing uncertainty. Customers can't visualize how clothes will look on *their* body.
+
+## 💡 Solution
+
+CatVTON Virtual Try-On provides:
+- Upload a person photo and a garment image.
+- AI detects body pose and drapes the clothing realistically.
+- Download or share the resulting try-on image.
+- Fast inference (~8-10 seconds on modest GPU).
+
+---
+
+## 🏗️ System Architecture
+┌─────────────┐ ┌────────────────────────────────────────┐ ┌─────────────┐
+│ Frontend │────▶│ Backend │────▶│ Response │
+│ HTML/CSS/JS│ │ ┌─────────┐ ┌─────────────────────┐ │ │ (Image) │
+└─────────────┘ │ │ Flask │ │ CatVTON Pipeline │ │ └─────────────┘
+│ │ API │──▶│ ┌────────────────┐ │ │
+│ └─────────┘ │ │ Preprocessing │ │ │
+│ │ │ Resize 768x1024 │ │ │
+│ │ │ Normalize[-1,1] │ │ │
+│ │ └───────┬────────┘ │ │
+│ │ ▼ │ │
+│ │ ┌────────────────┐ │ │
+│ │ │ Diffusion │ │ │
+│ │ │ Denoising Loop │ │ │
+│ │ │ (50 steps) │ │ │
+│ │ └───────┬────────┘ │ │
+│ │ ▼ │ │
+│ │ ┌────────────────┐ │ │
+│ │ │ Postprocessing │ │ │
+│ │ │ Tensor → PIL │ │ │
+│ │ └────────────────┘ │ │
+│ └─────────────────────┘ │
+└────────────────────────────────────────┘
+
+text
+
+---
+
+## 🛠️ Technology Stack
+
+| Category | Technology | Purpose |
+|:---------|:-----------|:--------|
+| **Backend Framework** | Flask | REST API server |
+| **AI Model** | CatVTON (ICLR 2025) | Diffusion-based virtual try-on |
+| **Deep Learning** | PyTorch, Diffusers | Model loading and inference |
+| **Image Processing** | OpenCV, Pillow | Pre/post-processing |
+| **Frontend** | HTML5, CSS3, JavaScript | User interface |
+| **Environment** | Python 3.10+ | Core language |
+
+---
+
+## 📋 Prerequisites
+
+- **Python 3.10 or higher**
+- **pip** (Python package manager)
+- **Git**
+- **8GB+ GPU VRAM** (recommended for local inference)
+  - *Works on CPU but inference will be very slow (2-3 minutes).*
+- **10GB free disk space** (for model weights)
+
+---
+
+
 How to reach me:
 
 📧 Email: suraj.aiexpert@gmail.com
